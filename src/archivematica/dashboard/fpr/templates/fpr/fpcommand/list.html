@@ -1,0 +1,61 @@
+{% extends "fpr/app_layout.html" %}
+{% load i18n %}
+
+{% block title %}{{ block.super }} - {% trans "Comandos de política de formato" %}{% endblock title %}
+{% block page_title %}{% trans "Comandos de política de formato" %}{% endblock page_title %}
+
+{% block breadcrumbs %}
+{{ block.super }}
+<li>{% trans "Comandos de política de formato" %}</li>
+<li>{% trans "Lista" %}</li>
+{% endblock breadcrumbs %}
+
+{% block app_content %}
+
+<div class="row">
+
+  {% include 'fpr/_sidebar.html' %}
+
+  <div class="col-xs-10">
+
+    {% if request.user.is_superuser %}
+    <p><a href="{% url 'fpr:fpcommand_create' %}">{% trans "Crear nuevo comando" %}</a></p>
+    {% endif %}
+
+    {% if fpcommands %}
+      <table class="datatable">
+        <thead>
+          <tr>
+            <th>{% trans "Descripción" %}</th>
+            <th>{% trans "Uso" %}</th>
+            <th>{% trans "Herramienta" %}</th>
+            <th>{% trans "Habilitado" %}</th>
+            <th>{% trans "Acciones" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for fpcommand in fpcommands %}
+          <tr>
+            <td><a href="{% url 'fpr:fpcommand_detail' fpcommand.uuid %}">{{ fpcommand.description }}</a></td>
+            <td>{{ fpcommand.get_command_usage_display }}</td>
+            <td>{{ fpcommand.tool.description }}</td>
+            <td>{{ fpcommand.enabled|yesno:_('Sí,No') }}</td>
+            <td> <a href="{% url 'fpr:fpcommand_detail' fpcommand.uuid %}">{% trans "Ver" %}</a>
+              {% if request.user.is_superuser %}
+                | <a href="{% url 'fpr:fpcommand_edit' fpcommand.uuid %}">{% trans "Reemplazar" %}</a>
+                | <a href="{% url 'fpr:fpcommand_delete' fpcommand.uuid %}">{{ fpcommand.enabled|yesno:_("Deshabilitar,Habilitar") }}</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>{% trans "No existen comandos de política de formato." %}</p>
+    {% endif %}
+
+  </div> <!-- /col-xs-10 -->
+
+</div> <!-- /row -->
+
+{% endblock app_content %}

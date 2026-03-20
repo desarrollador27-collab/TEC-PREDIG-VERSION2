@@ -1,0 +1,269 @@
+.container, .row {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+/* Mensaje de error en login */
+.login-error {
+  background: #fbeaea;
+  color: #a94442;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.login-error .error-icon {
+  font-size: 1.3em;
+  margin-right: 8px;
+}
+/* Estilos para los labels del login */
+.login-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #2d2350;
+  margin-bottom: 6px;
+  margin-top: 16px;
+}
+/* === LOGIN MODERNO === */
+.left-background {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #0313a8;
+  height: 100vh;
+  width: 50vw;
+  border-bottom-right-radius: 45% 30%;
+  padding: 0;
+  margin: 0;
+  z-index: -10;
+}
+.right-background {
+  position: fixed;
+  right: -15%;
+  top: 0;
+  bottom: 0;
+  padding: 0;
+  margin: auto;
+  background: white;
+  border: 30px #A07DD0 solid;
+  border-radius: 100%;
+  height: 145vh;
+  width: 100vw;
+  z-index: -9;
+}
+#login {
+  width: 380px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding-top: 40px;
+  z-index: 10;
+}
+#login * {
+  box-sizing: border-box;
+}
+.login-logo h1 {
+  background-image: url('../images/logopredig.png');
+  background-size: 315px 100px;
+  background-position: top center;
+  background-repeat: no-repeat;
+  text-indent: -9999px;
+  overflow: hidden;
+  height: 100px;
+  margin-bottom: 28px;
+}
+.login-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2d2350;
+  margin-bottom: 28px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+.login-container {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(109,95,185,0.10);
+  padding: 32px 32px 24px 32px;
+}
+.fields {
+  padding: 0 20px 20px 20px;
+}
+.fields input[type="text"],
+.fields input[type="password"] {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #d1d1d1;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  background: #fafaff;
+  transition: border-color 0.2s;
+}
+.fields input[type="text"]:focus,
+.fields input[type="password"]:focus {
+  border-color: #7b6fdc;
+  outline: none;
+}
+.login-btn {
+  width: 100%;
+  padding: 12px 0;
+  background: #7b6fdc;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  margin-top: 18px;
+  box-shadow: 0 2px 8px rgba(123, 111, 220, 0.12);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.login-btn:hover {
+  background: #6a5cc2;
+}
+/* === END LOGIN MODERNO === */
+body {
+  font-size: 100%;
+  margin: 0;
+  padding: 0;
+  /* overflow: hidden; */
+/* Solución para evitar que el contenido desaparezca al reducir el zoom */
+.container, .content, .admin-content, .row {
+  min-width: 0;
+  overflow-y: auto;
+}
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 2em;
+}
+
+h2 {
+  font-size: 1.8em;
+  margin-top: 1em;
+}
+
+p,
+form > .helptext {
+  font-size: 0.875em;
+}
+
+.row {
+  display: table-row;
+  margin-left: 0;
+}
+
+.sidebar ul,
+.sidebar li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 4px 6px;
+}
+
+div.sidebar {
+  width: 15%;
+  min-width: 120px;
+}
+
+form ul {
+  margin-left: 0px;
+}
+
+form li {
+  list-style-type: none;
+  padding-left: 0px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.btn {
+  margin: .15em;
+}
+
+table.attr-val-table td {
+  padding: 0.5em 1em;
+  font-weight: bold;
+}
+
+label.required-field:after {
+  content: '*';
+}
+
+.errorlist {
+  color: red;
+}
+
+/*
+Mimic regular Bootstrap 2.x links. This is used inside
+inline forms pretending to be just regular links!
+*/
+button.link {
+  background: none !important;
+  color: #08c;
+  border: none;
+  padding: 0 !important;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+button.link:hover,
+button.link:active {
+  color: #005580;
+  text-decoration: underline;
+}
+
+.callback > form input[name^=header_] {
+  margin: 0 10px 0 0;
+}
+
+.callback-extended-description {
+  margin-bottom: 20px;
+}
+header, .navbar, .nav, .navbar-default, .navbar-static-top, .navbar-collapse, .navbar-header, .navbar-nav, .navbar, .nav, .navbar-inner, .navbar-brand, .navbar-menu, .navbar-top, .navbar-row, .navbar-container {
+  background: #0313a8 !important;
+  color: #fff !important;
+  border: none !important;
+}
+.navbar a, .nav a, .navbar-nav > li > a, .navbar-brand, .navbar-menu a {
+  color: #fff !important;
+  background: #0313a8 !important;
+}
+.navbar a:hover, .nav a:hover, .navbar-nav > li > a:hover, .navbar-brand:hover, .navbar-menu a:hover {
+  color: #A07DD0 !important;
+  background: #0313a8 !important;
+}
+.navbar .active, .navbar-nav > .active > a {
+  background: #0313a8 !important;
+  color: #fff !important;
+  border: none !important;
+}
+.admin-content {
+  max-height: 80vh;
+  overflow-y: auto;
+  padding-right: 16px;
+}
+.admin-content h1, .admin-content h2, .admin-content h3 {
+  margin-top: 32px !important;
+  padding-top: 16px !important;
+  position: relative;
+  top: 0;
+}
+.dip-table-container {
+  max-height: 60vh;
+  overflow-y: auto;
+  margin-bottom: 32px;
+}

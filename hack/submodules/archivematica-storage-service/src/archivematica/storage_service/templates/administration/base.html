@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block sidebar %}
+<div class='span2 row sidebar'>
+  {% include 'snippets/administration_description.html' %}
+  <ul>
+    {% if perms.administration.change_settings %}
+      <li><a href="{% url 'administration:configuration' %}">{% trans "Configuración" %}</a></li>
+    {% endif %}
+    <li><a href="{% url 'administration:user_list' %}">{% trans "Usuarios" %}</a></li>
+    <li><a href="{% url 'administration:version' %}">{% trans "Versión" %}</a></li>
+    {% if perms.administration.change_settings %}
+      <li><a href="{% url 'locations:callback_list' %}">{% trans "Devoluciones de llamada del servicio" %}</a></li>
+      <li><a href="{% url 'administration:key_list' %}">{% trans "Claves de cifrado" %}</a></li>
+    {% endif %}
+    <li><a href="{% url 'administration:change_language' %}">{% trans "Idioma" %}</a></li>
+  </ul>
+</div>
+{% endblock sidebar %}

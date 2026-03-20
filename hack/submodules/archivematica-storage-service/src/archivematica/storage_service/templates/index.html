@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load i18n %}
+<br>
+
+{% block page_title %}{% trans "Preservación Digital Storage Service" %}{% endblock page_title %}
+
+{% block content %}
+  <h1>{{ block.page_title }}</h1>
+  <p>{% trans "¡Bienvenido al Servicio de Almacenamiento digital de Preservación Digital! Aquí puede configurar el almacenamiento accesible para sus pipelines de Preservación." %}</p>
+
+  <h3>{% trans "Pipelines" %}</h3>
+  {% include "snippets/pipeline_description.html" %}
+
+  <h3>{% trans "Espacios" %}</h3>
+  {% include "snippets/space_description.html" %}
+
+  <h3>{% trans "Ubicaciones" %}</h3>
+  {% include "snippets/location_description.html" %}
+
+  <h3>{% trans "Paquetes" %}</h3>
+  {% include "snippets/package_description.html" %}
+
+  <h3>{% trans "Administración" %}</h3>
+  {% include "snippets/administration_description.html" %}
+
+{% endblock content %}

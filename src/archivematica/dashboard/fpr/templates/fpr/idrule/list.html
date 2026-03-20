@@ -1,0 +1,63 @@
+{% extends "fpr/app_layout.html" %}
+{% load i18n %}
+
+{% block title %}{{ block.super }} - {% trans "Reglas de identificación" %}{% endblock title %}
+{% block page_title %}{% trans "Reglas de identificación" %}{% endblock page_title %}
+
+{% block breadcrumbs %}
+{{ block.super }}
+<li>{% trans "Reglas de identificación" %}</li>
+<li>{% trans "Lista" %}</li>
+{% endblock breadcrumbs %}
+
+{% block app_content %}
+<div class="row">
+
+  {% include 'fpr/_sidebar.html' %}
+
+  <div class="col-xs-10">
+
+  {% if request.user.is_superuser %}
+  <p><a href="{% url 'fpr:idrule_create' %}">{% trans "Crear nueva regla" %}</a></p>
+  {% endif %}
+
+{% if idrules %}
+  <table class="datatable">
+    <thead>
+      <tr>
+        <th>{% trans "Formato" %}</th>
+        <th>{% trans "Comando" %}</th>
+        <th>{% trans "Salida" %}</th>
+        <th>{% trans "Herramientas" %}</th>
+        <th>{% trans "Habilitado" %}</th>
+        <th>{% trans "Acciones" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for idrule in idrules %}
+      <tr>
+        <td><a href="{% url 'fpr:format_detail' idrule.format.format.slug %}">{{ idrule.format }}</a></td>
+        <td><a href="{% url 'fpr:idcommand_detail' idrule.command.uuid %}">{{ idrule.command.description }}</a></td>
+        <td><a href="{% url 'fpr:idrule_detail' idrule.uuid %}">{{ idrule.command_output }}</a></td>
+        <td><a href="{% url 'fpr:idtool_detail' idrule.command.tool.slug %}">{{ idrule.command.tool }}</a></td>
+        <td>{{ idrule.enabled|yesno:_('Sí,No') }}</td>
+        <td>
+          <a href="{% url 'fpr:idrule_detail' idrule.uuid %}">{% trans "Ver" %}</a>
+          {% if request.user.is_superuser %}
+            | <a href="{% url 'fpr:idrule_edit' idrule.uuid %}">{% trans "Reemplazar" %}</a>
+            | <a href="{% url 'fpr:idrule_delete' idrule.uuid %}">{{ idrule.enabled|yesno:_("Deshabilitar,Habilitar") }}</a>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>{% trans "No existen reglas de identificación." %}</p>
+{% endif %}
+
+  </div> <!-- /col-xs-10 -->
+
+</div> <!-- /row -->
+
+{% endblock app_content %}

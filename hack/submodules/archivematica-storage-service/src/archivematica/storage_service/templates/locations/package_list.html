@@ -1,0 +1,28 @@
+{% extends "fluid.html" %}
+{% load i18n %}
+
+{% block page_title %}{% trans "Todos los paquetes" %}{% endblock %}
+
+{% block content %}
+  
+
+  {% include 'snippets/package_description.html' %}
+
+  <ul>
+    {% if perms.locations.change_package %}
+      <li><a href="{% url 'locations:aip_recover_request' %}">{% trans "Ver solicitudes de recuperación" %}</a></li>
+    {% endif %}
+    {% if perms.locations.approve_package_deletion %}
+      <li><a href="{% url 'locations:package_delete_request' %}">{% trans "Ver solicitudes de eliminación" %}</a></li>
+    {% endif %}
+  </ul>
+
+  {% if package_count %}
+    <div class="dip-table-container">
+      {% include "snippets/packages_table.html" %}
+    </div>
+  {% else %}
+    <p>{% trans "No hay paquetes actualmente." %}</p>
+  {% endif %}
+
+{% endblock %}

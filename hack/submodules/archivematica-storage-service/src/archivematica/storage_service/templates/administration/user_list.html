@@ -1,0 +1,51 @@
+{% extends "administration/base.html" %}
+{% load i18n %}
+
+{% block page_title %}{% trans "Usuarios" %}{% endblock %}
+
+{% block content %}
+
+  {% if perms.auth.add_user and allow_user_edits %}
+    <p><a href="{% url 'administration:user_create' %}">{% trans "Crear nuevo usuario" %}</a></p>
+  {% endif %}
+  <table class="datatable">
+    <thead>
+      <tr>
+        <th>{% trans "Nombre de usuario" %}</th>
+        <th>{% trans "Nombre" %}</th>
+        <th>{% trans "Correo electrónico" %}</th>
+        <th>{% trans "Rol" %}</th>
+        <th>{% trans "Activo" %}</th>
+        <th></th>
+      </tr>
+    </thead>
+    {% for user_display in users %}
+      <tr>
+        <td>
+          {% if request.user == user_display %}
+            <b>
+              {% blocktrans with username=user_display.username %}
+                {{ username }} (you)
+              {% endblocktrans %}
+            </b>
+          {% else %}
+            {{ user_display.username }}
+          {% endif %}
+        </td>
+        <td>{{ user_display.get_full_name }}</td>
+        <td>{{ user_display.email }}</td>
+        <td>{{ user_display.get_role_label }}</td>
+        <td>{{ user_display.is_active|yesno:_("True,False") }}</td>
+        <td>
+          {% if user.is_superuser or user.id == user_display.id %}
+            {% if allow_user_edits %}
+              <a class="btn btn-primary edit small" href="{% url 'administration:user_edit' user_display.id %}">{% trans "Editar" %}</a>
+            {% else %}
+              <a class="btn btn-primary edit small" href="{% url 'administration:user_detail' user_display.id %}">{% trans "Ver" %}</a>
+            {% endif %}
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

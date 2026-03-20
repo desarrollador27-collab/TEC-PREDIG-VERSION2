@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block page_title %}{% trans "Todos los Pipelines" %}{% endblock %}
+
+{% block content %}
+  
+
+  {% include 'snippets/pipeline_description.html' %}
+
+  {% if perms.locations.add_pipeline %}
+    <p><a href="{% url 'locations:pipeline_create' %}">{% trans "Crear nuevo pipeline" %}</a></p>
+  {% endif %}
+
+  {% if pipelines %}
+    {% include "snippets/pipelines_table.html" %}
+  {% else %}
+    <p>{% trans "No hay pipelines actualmente." %}</p>
+  {% endif %}
+
+{% endblock %}

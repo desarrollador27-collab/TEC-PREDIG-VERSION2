@@ -1,0 +1,31 @@
+{% load i18n %}
+  <table class="packages-datatable">
+    <thead>
+      <tr>
+        <th>{% trans "UUID" %}</th>
+        <th class="sortable">{% trans "Originario Pipeline" %}</th>
+        <th class="sortable">{% trans "Ubicación Actual" %}</th>
+        <th class="sortable">{% trans "Tamaño" %}</th>
+        <th class="sortable">{% trans "Tipo" %}</th>
+        <th class="sortable">{% trans "Replica De" %}</th>
+        <th class="sortable">{% trans "Estado" %}</th>
+        <th class="sortable">{% trans "Almacenado" %}</th>
+        <th class="sortable">{% trans "Fecha de Integridad" %}</th>
+        <th class="sortable">{% trans "Estado de Integridad" %}</th>
+        <th>{% trans "Acciones" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td colspan="10" class="dataTables_empty">{% trans "Cargando datos del servidor" %}</td>
+      </tr>
+    </tbody>
+  </table>
+  <div id="user-data-packages" style="display: none;"
+       data-uri="{{ uri }}"
+       data-location-uuid="{{ location.uuid }}"
+       data-user-id="{{ user.id }}"
+       data-user-email="{{ user.email }}"
+       data-user-username="{{ user.username }}"
+       data-user-api-key="{{ api_key }}"
+       data-user-can-change-package="{{ perms.locations.add_package|yesno:'true,false' }}">

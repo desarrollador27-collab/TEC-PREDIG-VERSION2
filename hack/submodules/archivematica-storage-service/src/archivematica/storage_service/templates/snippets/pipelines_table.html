@@ -1,0 +1,33 @@
+{% load i18n %}
+  <table class="datatable">
+    <thead>
+      <tr>
+        <th>{% trans "UUID" %}</th>
+        <th>{% trans "Descripción" %}</th>
+        <th>{% trans "Activado" %}</th>
+        {% if perms.locations.change_pipeline %}
+          <th>{% trans "Acciones" %}</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+    {% for pipeline in pipelines %}
+      <tr>
+        <td><a href="{% url 'locations:pipeline_detail' pipeline.uuid %}">{{ pipeline.uuid }}</a></td>
+        <td>{{ pipeline.description }}</td>
+        <td>{{ pipeline.enabled|yesno:_("Enabled,Disabled") }}</td>
+        {% if perms.locations.change_pipeline or perms.locations.delete_pipeline %}
+          <td>
+            {% if perms.locations.change_pipeline %}
+              <a href="{% url 'locations:pipeline_edit' pipeline.uuid %}">{% trans "Editar" %}</a>
+              | <a href="{% url 'locations:pipeline_switch_enabled' pipeline.uuid %}?next={{ request.path }}">{{ pipeline.enabled|yesno:_("Desactivar,Activar") }}</a>
+            {% endif %}
+            {% if perms.locations.delete_pipeline %}
+              | <a href="{% url 'locations:pipeline_delete' pipeline.uuid %}?next={{ request.path }}">{% trans "Eliminar" %}</a>
+            {% endif %}
+          </td>
+        {% endif %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>

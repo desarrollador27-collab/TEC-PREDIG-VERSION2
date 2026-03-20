@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block page_title %}{% trans "Has cerrado la sesión del servicio de almacenamiento" %}{% endblock page_title %}
+
+{% block content %}
+
+  <p>
+    {% trans "Has cerrado la sesión." %}
+  </p>
+
+  <p>
+  <a href="{% url 'shibboleth:login' %}">{% trans "Iniciar sesión de nuevo" %}</a>
+  </p>
+
+{% endblock content %}

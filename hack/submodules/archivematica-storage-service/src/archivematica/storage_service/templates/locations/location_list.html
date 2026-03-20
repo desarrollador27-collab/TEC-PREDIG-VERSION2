@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block page_title %}{% trans "Todas las Ubicaciones" %}{% endblock %}
+
+{% block content %}
+  
+
+  {% include 'snippets/location_description.html' %}
+
+  {% if locations %}
+    {% include "snippets/locations_table.html" %}
+  {% else %}
+    <p>
+    {% url 'locations:space_list' as space_list_url %}
+    {% blocktrans %}No hay ubicaciones actualmente.  Por favor crea una desde la página de <a href="{{ space_list_url }}">espacios</a>.{% endblocktrans %}
+    </p>
+  {% endif %}
+{% endblock %}

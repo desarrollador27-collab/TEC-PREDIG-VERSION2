@@ -1,0 +1,85 @@
+{% extends "fpr/app_layout.html" %}
+{% load i18n %}
+
+{% block title %}{{ block.super }} - {% blocktrans with description=idtool.description %}Herramientas de identificación {{ description }}{% endblocktrans %}{% endblock title %}
+{% block page_title %}{% blocktrans with description=idtool.description %}Herramientas de identificación {{ description }}{% endblocktrans %}{% endblock page_title %}
+
+{% block breadcrumbs %}
+{{ block.super }}
+<li><a href="{% url 'fpr:idtool_list' %}">{% trans "Herramientas de identificación" %}</a></li>
+<li>{{ idtool.description }}</li>
+{% endblock breadcrumbs %}
+
+{% block app_content %}
+
+<div class="row">
+
+  {% include 'fpr/_sidebar.html' %}
+
+  <div class="col-xs-10">
+
+    <div class='format'>
+      <dl>
+        <dt>{% trans "UUID" %}</dt>
+        <dd>{{ idtool.uuid }}</dd>
+        <dt>{% trans "Descripción" %}</dt>
+        <dd>{{ idtool.description }}</dd>
+        <dt>{% trans "Versión" %}</dt>
+        <dd>{{ idtool.version }}</dd>
+        <dt>{% trans "Habilitado" %}</dt>
+        <dd>{{ idtool.enabled|yesno:_('Sí,No') }}</dd>
+        {% if request.user.is_superuser %}
+          <dt>{% trans "Acciones" %}</dt>
+          <dd><a href="{% url 'fpr:idtool_edit' idtool.slug %}">{% trans "Editar" %}</a></dd>
+        {% endif %}
+      </dl>
+    </div>
+
+    <h3>{% trans "Comandos" %}</h3>
+
+    {% if request.user.is_superuser %}
+    <p><a href="{% url 'fpr:idcommand_create' %}?parent={{ idtool.uuid }}">{% trans "Crear nuevo comando" %}</a></p>
+    {% endif %}
+
+    {% if idcommands %}
+      <table class="datatable">
+        <thead>
+          <tr>
+            <th>{% trans "Configuración" %}</th>
+            <th>{% trans "Identificador" %}</th>
+            <th>{% trans "Comando" %}</th>
+            <th>{% trans "Habilitado" %}</th>
+            <th>{% trans "Acciones" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for command in idcommands %}
+          <tr>
+            <td>{{ command.get_config_display }}</td>
+            <td>{{ command.description }}</td>
+            <td>{{ command.script|truncatechars:100 }}</td>
+            <td>{{ command.enabled|yesno:_('Sí,No') }}</td>
+            <td>
+              <a href="{% url 'fpr:idcommand_detail' command.uuid  %}">{% trans "Ver" %}</a>
+              {% if request.user.is_superuser %}
+                | <a href="{% url 'fpr:idcommand_edit' command.uuid %}">{% trans "Reemplazar" %}</a>
+                | <a href="{% url 'fpr:idcommand_delete' command.uuid %}">{% trans "Deshabilitar" %}</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>
+        {% blocktrans with description=idtool.description %}
+          No commands exist for {{ description }}.
+        {% endblocktrans %}
+      </p>
+    {% endif %}
+
+  </div> <!-- /col-xs-10 -->
+
+</div> <!-- /row -->
+
+{% endblock app_content %}

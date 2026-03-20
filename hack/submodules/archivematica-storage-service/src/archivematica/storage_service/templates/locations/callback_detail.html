@@ -1,0 +1,36 @@
+{% extends "administration/base.html" %}
+{% load i18n %}
+
+{% block page_title %}{% blocktrans %}{{ callback.uri }} Información de devolución de llamada{% endblocktrans %}{% endblock %}
+
+{% block content %}
+
+<div class="callback">
+  <dl>
+    <dt>{% trans "Evento" %}</dt> <dd>{{ callback.get_event_display }}</dd>
+    <dt>{% trans "URI" %}</dt> <dd>{{ callback.uri }}</dd>
+    <dt>{% trans "Método HTTP" %}</dt> <dd>{{ callback.method }}</dd>
+    <dt>{% trans "Encabezados" %}</dt>
+    {% if callback.headers %}
+      <dd>
+        <ul>
+          {% for key, value in callback.get_headers.items %}
+            <li>{{ key }}: {{ value }}</li>
+          {% endfor %}
+        </ul>
+      </dd>
+    {% endif %}
+    <dt>{% trans "Cuerpo" %}</dt> <dd>{{ callback.body|linebreaksbr }}</dd>
+    <dt>{% trans "Estado esperado" %}</dt> <dd>{{ callback.expected_status }}</dd>
+    <dt>{% trans "Habilitado" %}</dt> <dd>{{ callback.enabled|yesno:_("Habilitado,Deshabilitado")}}</dd>
+    <dt>{% trans "Acciones" %}</dt> <dd>
+      <ul>
+        <li><a href="{% url 'locations:callback_edit' callback.uuid %}">{% trans "Editar" %}</a></li>
+        <li><a href="{% url 'locations:callback_switch_enabled' callback.uuid %}?next={{ request.path }}">{{ callback.enabled|yesno:_("Deshabilitar,Habilitar") }}</a></li>
+        <li><a href="{% url 'locations:callback_delete' callback.uuid %}">{% trans "Eliminar" %}</a></li>
+      </ul>
+    </dd>
+  </dl>
+</div>
+
+{% endblock %}

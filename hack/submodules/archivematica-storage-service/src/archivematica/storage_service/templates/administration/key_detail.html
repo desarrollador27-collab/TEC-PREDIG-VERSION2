@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block page_title %}{% blocktrans %}GPG Key {{ key.fingerprint }} Información{% endblocktrans %}{% endblock %}
+
+{% block content %}
+
+<div class='key'>
+  <dl>
+    <dt>{% trans "UIDs" %}</dt>
+    <dd>{{ key.uids|join:", " }}</dd>
+    <dt>{% trans "Huella" %}</dt>
+    <dd>{{ key.fingerprint }}</dd>
+    <dt>{% trans "Keyid" %}</dt>
+    <dd>{{ key.keyid }}</dd>
+    <dt>{% trans "Armadura ASCII de clave privada" %}</dt>
+    <dd><pre>{{ private_armor }}</pre></dd>
+    <dt>{% trans "Armadura ASCII de clave pública" %}</dt>
+    <dd><pre>{{ public_armor }}</pre></dd>
+    <dt>{% trans "Acciones" %}</dt>
+      <dd>
+        <ul>
+          <li><a href="{% url 'administration:key_delete' key.fingerprint %}?next={% url 'administration:key_list' %}">{% trans "Eliminar" %}</a></li>
+        </ul>
+      </dd>
+  </dl>
+</div>
+
+{% endblock %}
+

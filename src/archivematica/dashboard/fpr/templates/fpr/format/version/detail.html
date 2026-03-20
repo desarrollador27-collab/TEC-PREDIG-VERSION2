@@ -1,0 +1,44 @@
+{% extends "fpr/app_layout.html" %}
+{% load i18n %}
+{% load revisions_link %}
+
+{% block title %}{{ block.super }} - {% blocktrans with description=format.description %}Version de formato {{ description }}{% endblocktrans %}{% endblock title %}
+{% block page_title %}{% blocktrans with format=format %}Version de formato {{ format }}{% endblocktrans %}{% endblock page_title %}
+
+{% block breadcrumbs %}
+{{ block.super }}
+<li><a href="{% url 'fpr:format_list' %}">{% trans "Formatos" %}</a></li>
+<li><a href="{% url 'fpr:format_detail' format.slug %}">{{ format.description }}</a></li>
+<li>{{ version.description }}</li>
+{% endblock breadcrumbs %}
+
+{% block app_content %}
+
+<div class="row">
+
+  {% include 'fpr/_sidebar.html' %}
+
+  <div class="col-xs-10">
+
+    {% revisions_link "formatversion" version.uuid %}
+
+    <div class='format'>
+        <dl>
+            <dt>{% trans "UUID" %}</dt> <dd>{{ version.uuid }}</dd>
+            <dt>{% trans "Descripción" %}</dt> <dd>{{ version.description }}</dd>
+            <dt>{% trans "Versión" %}</dt> <dd>{{ version.version }}</dd>
+            <dt>{% trans "Pronom" %} ID</dt> <dd>{{ version.pronom_id }}</dd>
+            <dt>{% trans "Formato" %}</dt> <dd><a href="{% url 'fpr:format_detail' format.slug %}">{{ format.description }}</a></dd>
+            <dt>{% trans "¿Acceso?" %}</dt> <dd>{{ version.access_format|yesno:_('Sí,No') }}</dd>
+            <dt>{% trans "¿Preservación?" %}</dt> <dd>{{ version.preservation_format|yesno:_('Sí,No') }}</dd>
+            <dt>{% trans "¿Habilitado?" %}</dt> <dd>{{ version.enabled|yesno:_('Sí,No') }}</dd>
+            {% if request.user.is_superuser %}
+            <dt>{% trans "Acciones" %}</dt> <dd><a href="{% url 'fpr:formatversion_edit' format.slug version.slug %}">{% trans "Reemplazar" %}</a></dd>
+            {% endif %}
+        </dl>
+    </div>
+
+  </div> <!-- /col-xs-10 -->
+</div> <!-- /row -->
+
+{% endblock app_content %}

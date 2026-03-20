@@ -1,0 +1,28 @@
+{% extends "administration/base.html" %}
+{% load i18n %}
+
+{% block page_title %}{% trans "Claves de cifrado" %}{% endblock %}
+
+{% block content %}
+
+  <p><a href="{% url 'administration:key_create' %}">{% trans "Crear nueva clave" %}</a>
+     &nbsp;|&nbsp;
+     <a href="{% url 'administration:key_import' %}">{% trans "Importar clave existente" %}</a></p>
+  <table class="datatable">
+    <thead>
+      <tr>
+        <th>{% trans "User ID(s)" %}</th>
+        <th>{% trans "Huella" %}</th>
+        <th>{% trans "Acciones" %}</th>
+      </tr>
+    </thead>
+    {% for key_display in keys %}
+      <tr>
+        <td><a href="{% url 'administration:key_detail' key_display.fingerprint %}"
+               >{{ key_display.uids|join:", " }}</a></td>
+        <td>{{ key_display.fingerprint }}</td>
+        <td><a href="{% url 'administration:key_delete' key_display.fingerprint %}?next={{ request.path }}">{% trans "Eliminar" %}</a></td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

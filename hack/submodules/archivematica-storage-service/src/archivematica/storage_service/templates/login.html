@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block page_title %}{% trans "" %}{% endblock page_title %}
+
+{% block content %}
+
+
+<!-- {% if form.errors %}
+  <div class="login-error">
+    <span class="error-icon">&#9888;</span>
+    {% trans "Su nombre de usuario y contraseña no coinciden. Por favor, inténtelo de nuevo." %}
+  </div>
+{% endif %} -->
+
+
+<div class="left-background"></div>
+<div class="right-background"></div>
+
+<div id="login">
+  <div class="login-container">
+    <div class="login-logo">
+      <h1></h1>
+    </div>
+    <div class="login-title">Iniciar Sesión</div>
+    {% if form.errors %}
+      <div class="login-error">
+        <span class="error-icon">&#9888;</span>
+        {% trans "Su nombre de usuario y contraseña no coinciden. Por favor, inténtelo de nuevo." %}
+      </div>
+    {% endif %}
+    <form method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+      <div class="fields">
+        <label for="id_username" class="login-label">Nombre de usuario:</label>
+        {{ form.username }}
+        <label for="id_password" class="login-label">Contraseña:</label>
+        {{ form.password }}
+      </div>
+      <button type="submit" class="login-btn">INICIAR SESIÓN</button>
+      <input type="hidden" name="next" value="{{ next }}" />
+    </form>
+    {% if oidc_enabled %}
+      <p>
+        <a href="{% url 'oidc_authentication_init' %}">Log in with OpenID Connect</a>
+      </p>
+    {% endif %}
+  </div>
+</div>
+
+
+{% endblock %}

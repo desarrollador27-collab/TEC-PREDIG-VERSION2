@@ -1,0 +1,70 @@
+{% extends "fpr/app_layout.html" %}
+{% load i18n %}
+
+{% block title %}{{ block.super }} - {% trans "Reglas de política de formato" %}{% endblock title %}
+{% block page_title %}{% trans "Reglas de política de formato" %}{% endblock page_title %}
+
+{% block breadcrumbs %}
+{{ block.super }}
+<li>{% trans "Reglas de política de formato" %}</li>
+<li>{% trans "Lista" %}</li>
+{% endblock breadcrumbs %}
+
+{% block app_content %}
+
+<div class="row">
+
+  {% include 'fpr/_sidebar.html' %}
+
+  <div class="col-xs-10">
+
+    {% if request.user.is_superuser %}
+    <p><a href="{% url 'fpr:fprule_create' %}">{% trans 'Crear nueva regla' %}</a></p>
+    {% endif %}
+
+    {% if fprules %}
+      <table class="datatable">
+        <thead>
+          <tr>
+            <th>{% trans "Propósito" %}</th>
+            <th>{% trans "Formato" %}</th>
+            <th>{% trans "Comando" %}</th>
+            <th>{% trans "Éxito" %}</th>
+            <th>{% trans "Habilitado" %}</th>
+            <th>{% trans "Acciones" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for fprule in fprules %}
+          <tr>
+            <td><a href="{% url 'fpr:fprule_detail' fprule.uuid %}">{{ fprule.get_purpose_display }}</a></td>
+            {% spaceless %}
+            {% with version=fprule.format.version pronom_id=fprule.format.pronom_id %}
+            <td>{{ fprule.format.description }}{% if version or pronom_id %} ({% if version %}{% trans "versión" %}: {{ version }}{% if pronom_id %}, {% endif %}{% endif %}{% if pronom_id %}{{ pronom_id }}{% endif %}){% endif %}</td>
+            {% endwith %}
+            {% endspaceless %}
+            <td>{{ fprule.command.description }}</td>
+            <td>{{ fprule.count_okay }} de {{ fprule.count_attempts }}</td>
+            <td>{{ fprule.enabled|yesno:_('Sí,No') }}</td>
+            <td>
+              <a href="{% url 'fpr:fprule_detail' fprule.uuid %}">{% trans "Ver" %}</a>
+              {% if request.user.is_superuser %}
+                |
+                <a href="{% url 'fpr:fprule_edit' fprule.uuid %}">{% trans "Reemplazar" %}</a>
+                |
+                <a href="{% url 'fpr:fprule_delete' fprule.uuid %}">{{ fprule.enabled|yesno:_("Deshabilitar,Habilitar") }}</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>{% trans "No existen reglas de política de formato." %}</p>
+    {% endif %}
+
+  </div> <!-- /col-xs-10 -->
+
+</div> <!-- /row -->
+
+{% endblock app_content %}

@@ -1,0 +1,68 @@
+{% extends "fpr/app_layout.html" %}
+{% load i18n %}
+{% load revisions_link %}
+
+{% block title %}{{ block.super }} - {% blocktrans with description=fpcommand.description %}Command {{ description }}{% endblocktrans %}{% endblock title %}
+{% block page_title %}{% blocktrans with description=fpcommand.description %}Command {{ description }}{% endblocktrans %}{% endblock page_title %}
+
+{% block breadcrumbs %}
+{{ block.super }}
+<li><a href="{% url 'fpr:fpcommand_list' usage %}">{% trans "Comandos de política de formato" %}</a></li>
+<li>{% blocktrans with description=fpcommand.description %}Comando {{ description }}{% endblocktrans %}</li>
+{% endblock breadcrumbs %}
+
+{% block app_content %}
+
+<div class="row">
+
+  {% include 'fpr/_sidebar.html' %}
+
+  <div class="col-xs-10">
+
+    {% revisions_link "fpcommand" fpcommand.uuid %}
+
+    <div class='format'>
+      <dl>
+        <dt>{% trans "UUID" %}</dt>
+        <dd>{{ fpcommand.uuid }}</dd>
+        <dt>{% trans "Descripción" %}</dt>
+        <dd>{{ fpcommand.description }}</dd>
+        <dt>{% trans "Herramienta" %}</dt>
+        <dd>{{ fpcommand.tool.description }}</dd>
+        <dt>{% trans "Comando" %}</dt>
+        <dd><pre>{{ fpcommand.command }}</pre></dd>
+        <dt>{% trans "Tipo de script" %}</dt>
+        <dd>{{ fpcommand.get_script_type_display }}</dd>
+        <dt>{% trans "Formato de archivo de salida" %}</dt>
+        <dd>{{ fpcommand.output_format.description|default:_("None") }}</dd>
+        <dt>{% trans "Ubicación de salida" %}</dt>
+        <dd>{{ fpcommand.output_location|default:_("None") }}</dd>
+        <dt>{% trans "Uso del comando" %}</dt>
+        <dd>{{ fpcommand.get_command_usage_display }}</dd>
+        <dt>{% trans "Comando de verificación" %}</dt>
+          {% if fpcommand.verification_command %}
+            <dd><a href="{% url 'fpr:fpcommand_detail' fpcommand.verification_command.uuid %}">{{ fpcommand.verification_command.description }}</a></dd>
+          {% else %}
+            <dd>{{ fpcommand.verification_command }}</dd>
+          {% endif %}
+        <dt>{% trans "Comando de detalle de evento" %}</dt>
+        {% if fpcommand.event_detail_command %}
+          <dd><a href="{% url 'fpr:fpcommand_detail' fpcommand.event_detail_command.uuid %}">{{ fpcommand.event_detail_command.description }}</a></dd>
+        {% else %}
+          <dd>{{ fpcommand.event_detail_command|default:_("None") }}</dd>
+        {% endif %}
+        <dt>{% trans "Activado" %}</dt>
+        <dd>{{ fpcommand.enabled|yesno:_("Sí,No") }}</dd>
+        {% if request.user.is_superuser %}
+          <dt>{% trans "Acciones" %}</dt>
+          <dd><a href="{% url 'fpr:fpcommand_edit' fpcommand.uuid %}">{% trans "Reemplazar" %}</a></dd>
+          <dd><a href="{% url 'fpr:fpcommand_delete' fpcommand.uuid %}">{{ fpcommand.enabled|yesno:_("Deshabilitar,Habilitar") }}</a></dd>
+        {% endif %}
+      </dl>
+    </div>
+
+  </div> <!-- /col-xs-10 -->
+
+</div> <!-- /row -->
+
+{% endblock app_content %}

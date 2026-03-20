@@ -1,0 +1,44 @@
+{% extends "administration/base.html" %}
+{% load i18n %}
+{% block page_title %}{{ action }}{% endblock %}
+{% block content %}
+{% include 'snippets/callback_description.html' %}
+
+<div class="callback-extended-description">
+  <p>{% trans "Estas acciones están determinadas por los siguientes acontecimientos:" %}</p>
+  <p>
+    <strong>{% trans "Post-store AIP (source files)" %}:</strong>
+    {% blocktrans with placeholder="<em>&lt;source_id&gt;</em>" trimmed %}
+    Ocurre después de que se ha almacenado un AIP y provoca la ejecución de una solicitud para
+    cada archivo fuente del AIP. Si se encuentra el marcador de posición {{ placeholder }} en
+    la URL o el cuerpo de la devolución de llamada, se reemplazará por el UUID del archivo fuente.
+    {% endblocktrans %}
+  </p>
+  <p>
+    <strong>{% trans "Post-store AIP, Post-store AIC and Post-store DIP" %}:</strong>
+    Ocurre después de que se ha almacenado un AIP, AIC o DIP y provoca la ejecución de una
+    única solicitud para el paquete.
+    {% blocktrans with placeholder="<em>&lt;package_uuid&gt;</em>" trimmed %}
+    Si se encuentra el marcador de posición {{ placeholder }} en la URL o el cuerpo de la devolución de llamada,
+    se reemplazará por el UUID del AIP, AIC o DIP.
+    {% endblocktrans %}
+    {% blocktrans with placeholder="<em>&lt;package_name&gt;</em>" trimmed %}
+    Si se encuentra el marcador de posición {{ placeholder }} en la URL o el cuerpo de la devolución de llamada,
+    se reemplazará por el nombre del AIP, AIC o DIP, con el UUID final eliminado. Para los AIPs creados directamente
+    a partir de una transferencia, esto será equivalente al nombre de la transferencia después del "cambio de nombre de archivo".
+    {% endblocktrans %}
+  </p>
+</div>
+
+<div class="callback">
+  {% if callback %}
+  <form action="{% url 'locations:callback_edit' callback.uuid %}" method="post">
+  {% else %}
+  <form action="{% url 'locations:callback_create' %}" method="post">
+  {% endif %}
+  {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="{{action}}" class="btn btn-primary"/>
+  </form>
+</div>
+{% endblock %}

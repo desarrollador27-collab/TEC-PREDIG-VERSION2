@@ -1,0 +1,48 @@
+{% extends "fpr/app_layout.html" %}
+{% load i18n %}
+{% load revisions_link %}
+
+{% block title %}{{ block.super }} - {% blocktrans with uuid=idrule.uuid %}Reglas de identificación {{ uuid }}{% endblocktrans %}{% endblock title %}
+{% block page_title %}{% blocktrans with uuid=idrule.uuid %}Reglas de identificación {{ uuid }}{% endblocktrans %}{% endblock page_title %}
+
+{% block breadcrumbs %}
+{{ block.super }}
+<li><a href="{% url 'fpr:idrule_list' %}">{% trans "Reglas de identificación" %}</a></li>
+<li>{% blocktrans with uuid=idrule.uuid %}Reglas de identificación {{ uuid }}{% endblocktrans %}</li>
+{% endblock breadcrumbs %}
+
+{% block app_content %}
+
+<div class="row">
+
+  {% include 'fpr/_sidebar.html' %}
+
+  <div class="col-xs-10">
+
+    {% revisions_link "idrule" idrule.uuid %}
+
+    <div class='format'>
+      <dl>
+        <dt>{% trans "UUID" %}</dt>
+          <dd>{{ idrule.uuid }}</dd>
+        <dt>{% trans "Versión de formato" %}</dt>
+          <dd>{{ idrule.format.description }}</dd>
+        <dt>{% trans "Comando" %}</dt>
+          <dd><a href="{% url 'fpr:idcommand_detail' idrule.command.uuid %}">{{ idrule.command.description }}</a></dd>
+        <dt>{% trans "Salida del comando" %}</dt>
+          <dd>{{ idrule.command_output }}</dd>
+        <dt>{% trans "Habilitado" %}</dt>
+          <dd>{{ idrule.enabled|yesno:_("Sí,No") }}</dd>
+        {% if request.user.is_superuser %}
+        <dt>{% trans "Acciones" %}</dt>
+          <dd><a href="{% url 'fpr:idrule_edit' idrule.uuid %}">{% trans "Reemplazar" %}</a></dd>
+          <dd><a href="{% url 'fpr:idrule_delete' idrule.uuid %}">{{ idrule.enabled|yesno:_("Deshabilitar,Habilitar") }}</a></dd>
+        {% endif %}
+      </dl>
+    </div>
+
+  </div> <!-- /col-xs-10 -->
+
+</div> <!-- /row -->
+
+{% endblock app_content %}
