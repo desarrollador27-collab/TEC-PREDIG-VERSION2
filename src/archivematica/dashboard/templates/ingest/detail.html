@@ -1,0 +1,56 @@
+{% extends "layout_fluid.html" %}
+{% load breadcrumb %}
+{% load i18n %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-12">
+
+      <ul class="breadcrumb">
+        {% trans "Ingesta" as ingest_label %}
+        {% breadcrumb_url ingest_label 'ingest:ingest_index' %}
+        {% breadcrumb name %}
+      </ul>
+
+      <h1>
+        {% trans "Paquete de información de envío" %}<br />
+        <small>{{ name }}</small>
+      </h1>
+
+      <p>
+        {% blocktrans with uuid=uuid %}
+          <strong>UUID:</strong> {{ uuid }}
+        {% endblocktrans %}
+      </p>
+
+      {% if is_waiting %}
+        <div class="alert alert-info block-message">
+          <p>{% trans "Hay microservicios esperando decisiones del usuario." %}</p>
+          <div class="alert-actions">
+            <a class="btn btn-sm" href="{% url 'unit:microservices' unit_type uuid %}">{% trans "Ver microservicios" %}</a>
+          </div>
+        </div>
+      {% endif %}
+
+      <h5>{% trans "Microservicios" %}</h5>
+      <ul>
+        <li><a href="{% url 'unit:microservices' unit_type uuid %}">{% trans "Listar" %}</a></li>
+      </ul>
+
+      <h5>{% trans "Derechos" %}</h5>
+      <ul>
+        <li><a href="{% url 'rights_ingest:index' uuid %}">{% trans "Listar" %}</a></li>
+        <li><a href="{% url 'rights_ingest:add' uuid %}">{% trans "Añadir" %}</a></li>
+      </ul>
+
+      <h5>{% trans "Metadata" %}</h5>
+      <ul>
+        <li><a href="{% url 'ingest:ingest_metadata_list' uuid %}">{% trans "Listar" %}</a></li>
+        <li><a href="{% url 'ingest:ingest_metadata_add' uuid %}">{% trans "Añadir" %}</a></li>
+        <li><a href="{% url 'ingest:ingest_metadata_event_detail' uuid %}">{% trans "Detalle del evento de normalización manual" %}</a></li>
+        <li><a href="{% url 'ingest:ingest_metadata_add_files' uuid %}">{% trans "Añadir archivos de metadatos" %}</a></li>
+      </ul>
+
+    </div>
+  </div>
+{% endblock %}

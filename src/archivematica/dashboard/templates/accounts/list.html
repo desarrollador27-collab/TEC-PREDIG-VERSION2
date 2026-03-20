@@ -1,0 +1,61 @@
+{% extends "layout_fluid.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Usuarios" %}{% endblock %}
+{% block h1 %}{% trans "Usuarios" %}{% endblock %}
+{% block page_id %}accounts-list{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+  <div class="row">
+
+    {% include "administration/sidebar.html" %}
+
+    <div class="col-md-10">
+
+      <h3>{% trans "Usuarios" %}</h3>
+
+      <table class="table">
+
+        <tr>
+          <th>{% trans "Nombre de usuario" %}</th>
+          <th>{% trans "Nombre" %}</th>
+          <th>{% trans "Correo electrónico" %}</th>
+          <th>{% trans "Administrador" %}</th>
+          <th>{% trans "Activo" %}</th>
+          <th>&nbsp;</th>
+        </tr>
+
+        {% for item in users %}
+
+          <tr>
+            <td><a href="{% url 'accounts:edit' item.id %}">{{ item.username }}</a></td>
+            <td>{{ item.get_full_name }}</td>
+            <td>{{ item.email }}</td>
+            <td>{{ item.is_superuser }}</td>
+            <td>{{ item.is_active }}</td>
+            <td>
+              {% if user.is_superuser or user.id == item.id %}
+                <a class="btn btn-default edit btn-sm" href="{% url 'accounts:edit' item.id %}">{% trans "Editar" %}</a>
+                <a class="btn btn-danger btn-sm" href="{% url 'accounts:delete' item.id %}">{% trans "Eliminar" %}</a>
+              {% endif %}
+            </td>
+          </tr>
+
+        {% endfor %}
+
+      </table>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="{% url 'accounts:add' %}">{% trans "Nuevo" %}</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

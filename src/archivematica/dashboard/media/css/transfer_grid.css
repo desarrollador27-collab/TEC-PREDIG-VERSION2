@@ -1,0 +1,156 @@
+/* === MICROSERVICIOS GRID === */
+.microservice-table {
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(109,95,185,0.10);
+  padding: 18px 24px;
+  margin: 0 auto 24px auto;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.microservice-table th {
+  background: #f0eaff;
+  color: #2d2350;
+  font-weight: 700;
+  padding: 12px 8px;
+  border-radius: 8px 8px 0 0;
+}
+.microservice-table td {
+  background: #fafaff;
+  color: #2d2350;
+  padding: 10px 8px;
+  border-bottom: 1px solid #ececec;
+  transition: background 0.2s;
+}
+.microservice-table tr:nth-child(even) td {
+  background: #f6f3fa;
+}
+.microservice-table tr:hover td {
+  background: #f0eaff;
+}
+.microservice-table .microservice-group {
+  background: #fafaff;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  padding: 8px 0px;
+  transition: background 0.2s;
+}
+.microservice-table .microservice-group:hover {
+  background: #f0eaff;
+}
+/* === END MICROSERVICIOS GRID === */
+/* === BOTONES TRANSFERENCIA === */
+.transfer-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 8px;
+  width: 100%;
+}
+.transfer-buttons button,
+.transfer-buttons input[type="button"],
+.transfer-buttons input[type="submit"] {
+  flex: 1 1 0;
+  min-width: 120px;
+  max-width: 220px;
+  font-size: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(109,95,185,0.10);
+  border: none;
+  padding: 10px 0;
+  margin: 0;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* === END BOTONES TRANSFERENCIA === */
+
+#path_container {
+  width: 950px;
+  margin-bottom: 10px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(109,95,185,0.10);
+  padding: 24px 32px;
+}
+
+.transfer_path_icons {
+  float: right;
+  clear: both;
+  font-size: 1.2em;
+}
+
+.transfer_path_delete_icon, .transfer_path_edit_icon {
+  margin-left: .5em;
+  color: #6D5FB9;
+  transition: color 0.2s;
+}
+.transfer_path_delete_icon:hover, .transfer_path_edit_icon:hover {
+  color: #a07dd0;
+}
+
+.microservice-group {
+  padding: 8px 0px;
+  border-radius: 12px;
+  background: #fafaff;
+  margin-bottom: 6px;
+  box-shadow: 0 2px 8px rgba(109,95,185,0.08);
+  border: 1px solid #ececec;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.microservice-group:hover {
+  background: #f0eaff;
+  box-shadow: 0 4px 16px rgba(109,95,185,0.12);
+}
+/* SIP seleccionado estilo moderno */
+.sip-selected {
+  border-color: #a07dd0 !important;
+  background: #f0eaff !important;
+  box-shadow: 0 4px 16px rgba(109,95,185,0.12);
+  border-radius: 12px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+#transfer-browser-form {
+  width: 1050px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(109,95,185,0.08);
+  padding: 18px 24px;
+}
+
+#transfer_browse_tree {
+  width: 950px;
+  margin-bottom: 60px;
+  margin-top: 10px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(109,95,185,0.08);
+  padding: 18px 24px;
+}
+
+#transfer-alert {
+  width: 950px;
+  background: #f0eaff;
+  border-radius: 8px;
+  color: #2d2350;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(109,95,185,0.08);
+}
+
+.processing-config-choice {
+  background: #6D5FB9;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(109,95,185,0.10);
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.processing-config-choice:hover {
+  background: #a07dd0;
+  color: #fff;
+}

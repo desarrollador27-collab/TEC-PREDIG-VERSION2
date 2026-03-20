@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% load i18n %}
+
+{% block content %}
+
+  <h1>404 - {% trans "Página no encontrada" %}</h1>
+
+  <div class="alert block-message alert-warning">
+    <p>{% trans "Lo sentimos. La página que intentas ver no está aquí." %}</p>
+  </div>
+
+{% endblock %}

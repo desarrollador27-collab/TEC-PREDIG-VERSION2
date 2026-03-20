@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% load i18n %}
+
+{% block content %}
+
+  <h1>{% trans "Forbidden" %}</h1>
+
+  <div class="alert block-message alert-warning">
+    <p>{% trans "Lo sentimos. No tienes suficientes privilegios de acceso para esta operación." %}</p>
+  </div>
+
+{% endblock %}

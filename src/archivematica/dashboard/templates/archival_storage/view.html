@@ -1,0 +1,163 @@
+{% extends "layout_fluid.html" %}
+{% load breadcrumb %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% trans "Almacenamiento de archivos" %}{% endblock %}
+{% block h1 %}{% trans "Almacenamiento de archivos" %}{% endblock %}
+{% block page_id %}archival-storage{% endblock %}
+
+{% block extra_css %}
+  <link href="{% static 'css/archival_storage.css' %}" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block extra_js %}
+  <script>
+    $(document).ready(function() {
+
+      localizeTimestampElements();
+
+      var tbs = $('.tabs');
+      tbs.tabs();
+
+      var selection = false;
+      if (window.location.hash)
+      {
+        selection = window.location.hash;
+      }
+      else if (tbs.data('active-tab'))
+      {
+        selection = '#tab-' + tbs.data('active-tab');
+      }
+
+      if (selection)
+      {
+        var href = '[href=' + selection + ']';
+        var tab = $('.am-tabs-pane .tabs').find(href);
+        if (tab.length)
+        {
+          tab.trigger('click');
+        }
+      }
+
+    });
+  </script>
+{% endblock %}
+
+{% block content %}
+
+  <ul class="breadcrumb">
+    {% trans "Almacenamiento de archivos" as archival_storage_label %}
+    {% breadcrumb_url archival_storage_label 'archival_storage:archival_storage_index' %}
+    {% breadcrumb name %}
+  </ul>
+
+  <h2 class="heading-aip-details">
+    {{ name }}
+    <small>{% trans "Paquete de Información Archivística" %}</small>
+  </h2>
+
+  <table class="table bordered-table aip-details">
+    <tbody>
+      <tr>
+        <th>{% trans "UUID" %}</th>
+        <td><code class="uuid">{{ uuid }}</code></td>
+      </tr>
+      <tr>
+        <th>{% trans "Tamaño" %}</th>
+        <td>{{ size }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "Fecha de almacenamiento" %}</th>
+        <td><span class="timestamp">{{ created }}</span></td>
+      </tr>
+      <tr>
+        <th>{% trans "Estado" %}</th>
+        <td>{{ status }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "Cifrado" %}</th>
+        <td>{{ encrypted }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "Ubicación" %}</th>
+        <td>
+          <a class="btn btn-default btn-sm" href="{% url 'archival_storage:aip_download' uuid %}">{% trans "Descargar" %}</a>
+          <code class="location-preview">[...]/{{ location_basename }}</code>
+        </td>
+      </tr>
+      <tr>
+        <th>{% trans "METS file" %}</th>
+        <td>
+          <a class="btn btn-default btn-sm" target="_blank" href="{% url 'archival_storage:aip_mets_file_download' uuid %}">{% trans "Ver" %}</a>
+        </td>
+      </tr>
+      <tr>
+        <th>{% trans "Archivo de puntero" %}</th>
+        <td>
+          <a class="btn btn-default btn-sm" target="_blank" href="{% url 'archival_storage:aip_pointer_file_download' uuid %}">{% trans "Ver" %}</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>{% trans "Acciones" %}</h3>
+
+  <section class="am-tabs-pane">
+
+    <ul class="nav nav-tabs" data-active-tab="{{ active_tab }}">
+      <li class="active"><a href="#tab-upload-dip" role="tab" data-toggle="tab">{% trans "Subir DIP" %}</a></li>
+      <li><a href="#tab-reingest" role="tab" data-toggle="tab">{% trans "Re-ingestar" %}</a></li>
+      <li><a href="#tab-delete" role="tab" data-toggle="tab">{% trans "Eliminar" %}</a></li>
+    </ul>
+
+    <div class="tab-content">
+
+      <!-- Upload tab -->
+      <div class="tab-pane active" id="tab-upload-dip">
+        <form action="" method="POST" class="form-stacked">
+          {% csrf_token %}
+          <fieldset>
+            <legend>{% trans "Carga DIP de solo metadatos a AtoPre" %}</legend>
+            {% include "_form.html" with form=forms.upload %}
+          </fieldset>
+          <div class="clearfix am-actions">
+            <button type="submit" class="btn btn-primary" name="submit-upload-form">{% trans "Subir" %}</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Re-ingest tab -->
+      <div class="tab-pane" id="tab-reingest">
+        <form action="" method="POST" class="form-stacked">
+          {% csrf_token %}
+          <fieldset>
+            <legend>{% trans "Elegir tipo de re-ingestión" %}</legend>
+            {% include "_form.html" with form=forms.reingest %}
+          </fieldset>
+          <div class="clearfix am-actions">
+            <button type="submit" class="btn btn-primary" name="submit-reingest-form">{% trans "Re-ingestar" %}</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Delete tab -->
+      <div class="tab-pane" id="tab-delete">
+        <form action="" method="POST" class="form-stacked">
+          {% csrf_token %}
+          <fieldset>
+            <legend>{% trans "¿Está seguro de que desea eliminar este AIP?" %}</legend>
+            <p>{% trans "Elegir eliminar este paquete enviará una solicitud a su administrador de almacenamiento archivístico. Si el administrador aprueba la solicitud, su paquete será eliminado de su almacenamiento archivístico y su índice será actualizado. Si el administrador niega la solicitud, el paquete permanecerá en almacenamiento y el administrador se pondrá en contacto con usted." %}</p>
+            {% include "_form.html" with form=forms.delete %}
+          </fieldset>
+          <div class="clearfix am-actions">
+            <button class="btn btn-danger" name="submit-delete-form">{% trans "Eliminar" %}</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+  </section>
+
+{% endblock %}

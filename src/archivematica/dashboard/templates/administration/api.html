@@ -1,0 +1,48 @@
+{% extends "layout_fluid.html" %}
+{% load breadcrumb %}
+{% load i18n %}
+
+{% block title %}{% trans "Administración" %}{% endblock %}
+{% block h1 %}{% trans "Administración" %}{% endblock %}
+{% block page_id %}Administration{% endblock %}
+
+{% block js %}
+{% endblock %}
+
+{% block extra_css %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+  <div class="row">
+
+    {% include "administration/sidebar.html" %}
+
+    <div class="col-md-10">
+
+      <h3>{% trans "Configuración de la API REST" %}</h3>
+
+      <h4>{% trans "Lista de permitidos de IP" %}</h4>
+
+      <p>{% trans "Ingrese una lista de IPs o nombres de host separados por espacios que están permitidos para usar la API." %}</p>
+      <p>{% trans "Si la lista de permitidos está vacía, se permitirán todas las IPs y nombres de host." %}</p>
+
+      <div style='width: 500px; height: 300px;'>
+      <form method='POST'>
+        {% csrf_token %}
+        <textarea name='allowlist' class='form-control' style='margin-bottom: 1em;'>{{ allowlist }}</textarea>
+        <div>
+          <input type='submit' value='{% trans "Guardar" %}' class='btn btn-primary' />
+        </div>
+      </form>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

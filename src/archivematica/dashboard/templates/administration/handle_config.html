@@ -1,0 +1,35 @@
+{% extends "layout_fluid.html" %}
+{% load breadcrumb %}
+{% load i18n %}
+
+{% block title %}{% trans "Administración" %}{% endblock %}
+{% block h1 %}{% trans "Administración" %}{% endblock %}
+{% block page_id %}Administration{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+  <div class="row">
+
+    {% include "administration/sidebar.html" %}
+
+    <div class="col-md-10">
+
+      <h3>{% trans "Configuración de manejo para la vinculación de Identificadores Persistentes (PID)" %}</h3>
+
+      <form method='POST'>
+      {% csrf_token %}
+      {% include "_form.html" %}
+        <div>
+          <input type='submit' value='{% trans "Guardar" %}' class='btn btn-primary' />
+        </div>
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

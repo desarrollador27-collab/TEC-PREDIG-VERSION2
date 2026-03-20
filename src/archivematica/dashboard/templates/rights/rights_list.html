@@ -1,0 +1,90 @@
+{% extends "layout_fluid.html" %}
+{% load breadcrumb %}
+{% load i18n %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-12">
+
+      {% trans "Ingestar" as ingest_label %}
+      {% trans "Derechos" as rights_label %}
+      {% trans "Transferir" as transfer_label %}
+      {% trans "Editar" as edit_label %}
+      {% trans "Añadir" as add_label %}
+
+      <ul class="breadcrumb">
+        {% if section == 'ingest' %}
+          {% breadcrumb_url ingest_label 'ingest:ingest_index' %}
+          {% breadcrumb_url name 'unit:detail' 'ingest' uuid %}
+        {% else %}
+          {% breadcrumb_url transfer_label 'transfer:transfer_index' %}
+          {% breadcrumb_url name 'unit:detail' 'transfer' uuid %}
+        {% endif %}
+        {% breadcrumb rights_label %}
+      </ul>
+
+      <h1>
+        {{ rights_label }}<br />
+        <small>{{ name }}</small>
+      </h1>
+
+      <table class="table">
+        <thead>
+          <th>{% trans "Acto" %}</th>
+          <th>{% trans "Base" %}</th>
+          <th>{% trans "Restricción(es)" %}</th>
+          <th>{% trans "Inicio" %}</th>
+          <th>{% trans "Fin" %}</th>
+          <th></th>
+        </thead>
+        <tbody>
+          {% for grant in grants %}
+            <tr>
+              <td>{{ grant.act }}</td>
+              <td>{{ grant.rightsstatement.rightsbasis }}</td>
+              <td>
+                {% for restriction in grant.restrictions.all %}
+                  <div>{{ restriction.restriction }}</div>
+                {% endfor %}
+              </td>
+              <td>{{ grant.startdate }}</td>
+              <td>{% if grant.enddateopen %}(open){% else %}{{ grant.enddate}}{% endif %}</td>
+              <td>
+                {% if section == 'ingest' %}
+                  <a href="{% url 'rights_ingest:edit' uuid grant.rightsstatement.id %}">{% trans "Editar" %}</a>
+                  <a href="{% url 'rights_ingest:grant_delete' uuid grant.id %}">{% trans "Eliminar" %}</a>
+                {% else %}
+                  <a href="{% url 'rights_transfer:edit' uuid grant.rightsstatement.id %}">{% trans "Editar" %}</a>
+                  <a href="{% url 'rights_transfer:grant_delete' uuid grant.id %}">{% trans "Eliminar" %}</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          {% for grant in transfer_grants %}
+            <tr>
+              <td>{{ grant.act }}</td>
+              <td>{{ grant.rightsstatement.rightsbasis }}</td>
+              <td>
+                {% for restriction in grant.restrictions.all %}
+                  <div>{{ restriction.restriction }}</div>
+                {% endfor %}
+              </td>
+              <td>{{ grant.startdate }}</td>
+              <td>{% if grant.enddateopen %}(open){% else %}{{ grant.enddate}}{% endif %}</td>
+              <td>Transferir</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="actions" style="padding-left: 1em;">
+        {% if section == 'ingest' %}
+          <a class="btn btn-primary" href="{% url 'rights_ingest:add' uuid %}">{% trans "Añadir" %}</a>
+        {% else %}
+          <a class="btn btn-primary" href="{% url 'rights_transfer:add' uuid %}">{% trans "Añadir" %}</a>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+{% endblock %}

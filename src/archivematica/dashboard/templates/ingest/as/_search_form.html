@@ -1,0 +1,7 @@
+﻿{% load i18n %}
+
+<form action='' method='GET'>
+  <input name='query' type='text' value='{{ query }}' placeholder='{% trans "Título" %}' />
+  <input name='identifier' type='identifier' value='{{ identifier }}' placeholder='{% trans "Identificador" %}' />
+  <input type='submit' value='{% trans "Buscar" %}' class='btn btn-default' />
+</form>

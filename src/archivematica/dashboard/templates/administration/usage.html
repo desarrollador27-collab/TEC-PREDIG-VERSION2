@@ -1,0 +1,117 @@
+{% extends "layout_fluid.html" %}
+{% load breadcrumb %}
+{% load i18n %}
+
+{% block title %}{% trans "Uso" %}{% endblock %}
+{% block h1 %}{% trans "Uso" %}{% endblock %}
+{% block page_id %}Usage{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+  <div class="row">
+
+    {% include "administration/sidebar.html" %}
+
+    <div class="col-md-10">
+
+      <h3>{% trans "Uso del almacenamiento de procesamiento" %}</h3>
+
+      <p>
+        {% blocktrans trimmed %}
+         La ubicación de almacenamiento de procesamiento se determina en la canalización de Preservación
+         con la ruta de configuración del directorio compartido y en el servicio de almacenamiento
+         con la ubicación de procesamiento actual asociada a esta canalización.
+        {% endblocktrans %}
+      </p>
+
+      <br/>
+
+      {% if not calculate_usage %}
+        <p>
+          {% blocktrans trimmed %}
+            Al hacer clic en el botón de abajo, esta página se volverá a cargar calculando el espacio y
+            el uso de todo el disco donde se encuentra el directorio compartido. Este proceso puede
+            tardar mucho tiempo dependiendo de la configuración del disco y su uso.
+          {% endblocktrans %}
+        </p>
+
+        <a href="{{ url_usage }}?calculate=true" class="btn btn-default">
+          {% trans "Calculate disk usage" %}
+        </a>
+      {% else %}
+        <h4>{% trans "General information:" %}</h4>
+
+        <p>
+          {% blocktrans trimmed %}
+            Esta sección muestra la ubicación donde el disco está montado en el sistema y su
+            uso y espacio actuales junto con la ruta y el tamaño del directorio compartido.
+          {% endblocktrans %}
+        </p>
+
+        <ul>
+          <li>
+            <strong>{% trans "Ubicación del disco" %}:</strong>
+            {{ root.path }}
+          </li>
+          <li>
+            <strong>{% trans "Uso del disco" %}:</strong>
+            {{ root.used|filesizeformat }} / {{ root.size|filesizeformat }}
+            ({% widthratio root.used root.size 100 %}%)
+          </li>
+          <li>
+            <strong>{% trans "Directorio compartido" %}:</strong>
+            {{ shared.path }}
+          </li>
+          <li>
+            <strong>{% trans "Tamaño del directorio compartido" %}:</strong>
+            {{ shared.used|filesizeformat }}
+            ({% widthratio shared.used root.size 100 %}%)
+          </li>
+        </ul>
+
+        <br/>
+
+        <h4>{% trans "Directorios borrables:" %}</h4>
+
+        <p>
+          {% blocktrans trimmed %}
+            Esta tabla muestra algunos directorios dentro del directorio compartido que
+            se pueden borrar manualmente.
+          {% endblocktrans %}
+        </p>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{% trans "Propósito" %}</th>
+              <th>{% trans "Tamaño" %}</th>
+              <th>{% trans "Ruta" %}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for id, dir in usage_dirs.items %}
+              <tr>
+                <td>{{ dir.description }}</td>
+                <td>{{ dir.used|filesizeformat }}</td>
+                <td>{{ dir.path }}</td>
+                <td>
+                  <a target="_blank" href="{% url 'administration:usage_clear' id %}" class="btn btn-default btn-sm">
+                    {% trans "Borrar" %} &#x2197;
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

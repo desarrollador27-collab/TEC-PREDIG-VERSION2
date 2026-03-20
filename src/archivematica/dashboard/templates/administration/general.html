@@ -1,0 +1,79 @@
+{% extends "layout_fluid.html" %}
+{% load breadcrumb %}
+{% load i18n %}
+
+{% block title %}{% trans "Administración" %}{% endblock %}
+{% block h1 %}{% trans "Administración" %}{% endblock %}
+{% block page_id %}Administration{% endblock %}
+
+{% block js %}
+{% endblock %}
+
+{% block extra_css %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+  <div class="row">
+
+    {% include "administration/sidebar.html" %}
+
+    <div class="col-md-10">
+
+      <div style='margin-top: 10px; padding: 5px 15px 5px 15px; float:right; background-color: #eee;'>
+        <p>
+          {% blocktrans with uuid=dashboard_uuid %}
+            <b>Dashboard UUID</b> {{ uuid }}
+          {% endblocktrans %}
+        </p>
+      </div>
+
+      <h3>{% trans "Configuración general" %}</h3>
+
+      <form method='POST'>
+        {% csrf_token %}
+
+        {% include "_form.html" with form=general_form %}
+
+        <h4>{% trans "Opciones del servicio de almacenamiento" %}</h4>
+
+        {% include "_form.html" with form=storage_form %}
+
+        <h4>{% trans "Algoritmo de checksum" %}</h4>
+
+        {% include "_form.html" with form=checksum_form %}
+
+        <h4>{% trans "Indexación de Elasticsearch" %}</h4>
+
+        <ul>
+          <li>
+            {% if search_transfers_enabled %}
+              {% trans "Índices relacionados con transfers habilitados." %}
+            {% else %}
+              {% trans "Índices relacionados con transfers deshabilitados." %}
+            {% endif %}
+          </li>
+          <li>
+            {% if search_aips_enabled %}
+              {% trans "Índices relacionados con AIPs habilitados." %}
+            {% else %}
+              {% trans "Índices relacionados con AIPs deshabilitados." %}
+            {% endif %}
+          </li>
+        </ul>
+
+        <div>
+          <input type="submit" value="{% trans 'Guardar' %}" class="btn btn-primary">
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

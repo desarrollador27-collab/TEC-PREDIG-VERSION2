@@ -1,0 +1,77 @@
+{% load active %}
+{% load i18n %}
+
+<div class="col-md-2 sidebar">
+
+  {% url 'administration:processing' as url_processing %}
+  {% url 'administration:general' as url_general %}
+  {% url 'administration:reports_failures_index' as failure_report %}
+  {% url 'administration:dips_atom_index' as url_atom_dip %}
+  {% url 'administration:dips_as' as url_as_dips %}
+  {% url 'administration:storage' as url_storage %}
+  {% url 'administration:usage' as url_usage %}
+  {% url 'administration:premis_agent' as url_premis %}
+  {% url 'administration:api' as url_api %}
+  {% url 'administration:version' as url_version %}
+  {% url 'administration:admin_set_language' as url_language %}
+  {% url 'administration:handle' as handle_config %}
+  {% url 'accounts:accounts_index' as url_user_list %}
+
+  <ul>
+    {% if user.is_superuser %}
+      <li class="{% active request url_processing %}"><a href="{{ url_processing }}">{% trans "Configuración de procesamiento" %}</a></li>
+      <li class="{% active request url_general %}"><a href="{{ url_general }}">{% trans "General" %}</a></li>
+      <li class="{% active request failure_report %}"><a href="{{ failure_report }}">{% trans "Errores" %}</a></li>
+      <li class="{% active request url_storage %}"><a href="{{ url_storage }}">{% trans "Ubicaciones de almacenamiento" %}</a></li>
+      <li class="{% active request url_usage %}"><a href="{{ url_usage }}">{% trans "Uso de almacenamiento en procesamiento" %}</a></li>
+      <li>
+        {% trans "DIP upload" %}
+        <ul>
+          <li class="{% active request url_atom_dip %}"><a href="{{ url_atom_dip }}">{% trans "AtoPres" %}</a></li>
+          <li class="{% active request url_as_dips %}"><a href="{{ url_as_dips }}">{% trans "ArchivesSpace" %}</a></li>
+        </ul>
+      </li>
+      <li class="{% active request url_premis %}"><a href="{{ url_premis }}">{% trans "Agente PREMIS" %}</a></li>
+      <li class="{% active request url_api %}"><a href="{{ url_api }}">{% trans "REST API" %}</a></li>
+      <li class="{% active request url_user_list %}"><a href="{{ url_user_list }}">{% trans "Usuarios" %}</a></li>
+      <li class="{% active request handle_config %}" ><a href="{{ handle_config }}">{% trans "Configuración del servidor Handle" %}</a></li>
+      <li class="{% active request url_language %}"><a href="{{ url_language }}">{% trans "Idioma" %}</a></li>
+      <li class="{% active request url_version %}"><a href="{{ url_version }}">{% trans "Versión" %}</a></li>
+    {% else %}
+      <li class="disabled" style="pointer-events: none; opacity: 0.6;">
+        <a href="#" title="Usted no tiene permiso administrador">{% trans "Configuración de procesamiento" %}</a>
+      </li>
+      <li class="disabled" style="pointer-events: none; opacity: 0.6;">
+        <a href="#" title="Usted no tiene permiso administrador">{% trans "General" %}</a>
+      </li>
+      <li class="disabled" style="pointer-events: none; opacity: 0.6;">
+        <a href="#" title="Usted no tiene permiso administrador">{% trans "Errores" %}</a>
+      </li>
+      <li class="disabled" style="pointer-events: none; opacity: 0.6;">
+        <a href="#" title="Usted no tiene permiso administrador">{% trans "Ubicaciones de almacenamiento" %}</a>
+      </li>
+      <li class="disabled" style="pointer-events: none; opacity: 0.6;">
+        <a href="#" title="Usted no tiene permiso administrador">{% trans "Uso de almacenamiento en procesamiento" %}</a>
+      </li>
+      <li class="disabled" style="pointer-events: none; opacity: 0.6;">
+        <a href="#" title="Usted no tiene permiso administrador">{% trans "DIP upload" %}</a>
+      </li>
+      <li class="disabled" style="pointer-events: none; opacity: 0.6;">
+        <a href="#" title="Usted no tiene permiso administrador">{% trans "Agente PREMIS" %}</a>
+      </li>
+      <li class="disabled" style="pointer-events: none; opacity: 0.6;">
+        <a href="#" title="Usted no tiene permiso administrador">{% trans "REST API" %}</a>
+      </li>
+      <li class="disabled" style="pointer-events: none; opacity: 0.6;">
+        <a href="#" title="Usted no tiene permiso administrador">{% trans "Configuración del servidor Handle" %}</a>
+      </li>
+      <li class="disabled" style="pointer-events: none; opacity: 0.6;">
+        <a href="#" title="Usted no tiene permiso administrador">{% trans "Idioma" %}</a>
+      </li>
+      <li class="disabled" style="pointer-events: none; opacity: 0.6;">
+        <a href="#" title="Usted no tiene permiso administrador">{% trans "Versión" %}</a>
+      </li>
+    {% endif %}
+  </ul>
+
+</div>

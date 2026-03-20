@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% load i18n %}
+
+{% block content %}
+
+  <h1>{% trans "Error interno del servidor" %}</h1>
+
+  <div class="alert block-message alert-warning">
+    <p>{% trans "¡Lo siento! Ocurrió algo incorrecto. Por favor, contacta con tu administrador." %}</p>
+  </div>
+
+{% endblock %}

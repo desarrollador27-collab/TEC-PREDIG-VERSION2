@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% load i18n %}
+
+{% block content %}
+
+  <h1>{% trans "Problema con el servidor ElasticSearch" %}</h1>
+
+  <h3>{{ status }}</h3>
+
+  <div class="alert block-message alert-warning">
+    <p>{% trans "Lo sentimos. La página que intentas ver no está disponible." %}</p>
+    <p>{% trans "Por favor, contacta a un administrador." %}</p>
+  </div>
+
+{% endblock %}

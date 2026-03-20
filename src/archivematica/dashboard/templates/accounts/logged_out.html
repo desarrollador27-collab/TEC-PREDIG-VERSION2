@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% load i18n %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+
+  <p>
+    {% trans "Has cerrado la sesión." %}
+  </p>
+
+  <p>
+  <a href="{% url 'shibboleth:login' %}">{% trans "Iniciar sesión de nuevo" %}</a>
+  </p>
+
+{% endblock content %}

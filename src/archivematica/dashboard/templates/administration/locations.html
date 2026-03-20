@@ -1,0 +1,61 @@
+{% extends "layout_fluid.html" %}
+{% load breadcrumb %}
+{% load i18n %}
+
+{% block title %}{% trans "Administración" %}{% endblock %}
+{% block h1 %}{% trans "Administración" %}{% endblock %}
+{% block page_id %}Administration{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+  <div class="row">
+
+    {% include "administration/sidebar.html" %}
+
+    <div class="col-md-10">
+
+      <h3>{% trans "Ubicaciones de almacenamiento disponibles" %}</h3>
+
+      <p>{% trans "Las ubicaciones de almacenamiento son configuradas por un usuario administrativo en el Servicio de Almacenamiento de Archivematica." %}</p>
+
+      <div id="directories"></div>
+
+      {% if locations %}
+        <table class="table">
+        <thead>
+          <tr>
+            <th>{% trans "Propósito" %}</th>
+            <th>{% trans "Descripción" %}</th>
+            <th>{% trans "Usado / disponible" %}</th>
+            <th>{% trans "Ruta" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for location in locations %}
+          <tr>
+            <td>{{ location.purpose }}</td>
+            <td>{{ location.description }}</td>
+            <td>
+              {% if location.show_usage %}
+                {{ location.used }} / {{ location.quota }}
+              {% else %}
+                {% trans "N/A" %}
+              {% endif %}
+            </td>
+            <td>{{ location.path }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+        </table>
+      {% else %}
+        <p>{% trans "No available locations." %}</p>
+      {% endif %}
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
